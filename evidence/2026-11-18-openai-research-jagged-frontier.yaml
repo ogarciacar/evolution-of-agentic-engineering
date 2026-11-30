@@ -1,0 +1,89 @@
+source:
+  title: "Research acceleration: The jagged frontier"
+  producer: "OpenAI"
+  producer_type: organization
+  date: "2026-11-18"
+  url: "https://openai.com/index/research-acceleration-jagged-frontier/"
+  type: report
+  provenance: primary
+
+presentation:
+  headline: "Routine agent concurrency coexists with uneven autonomous success"
+  summary: >
+    OpenAI reports substantial growth in concurrent coding-agent use within
+    its research organization, alongside large differences in estimated
+    autonomous success across task types.
+
+observed:
+  - >
+    By mid-October, more than two-thirds of included researchers averaged
+    a daily peak of at least four concurrent agents, and more than 10%
+    averaged a daily peak of at least sixteen.
+  - >
+    Average use rose from 0.5 to 5.7 eight-hour agent workdays per researcher
+    per day. The metric mainly captures interactive use and measures runtime,
+    not human-equivalent output.
+  - >
+    In October, median daily usage was valued at approximately $2,400 at API
+    list prices; the 90th percentile was approximately $23,000.
+  - >
+    From March to October, estimated autonomous success rose from 23% to
+    46% for tasks estimated to take humans two to four hours and from 13%
+    to 35% for tasks estimated to take four to eight hours.
+  - >
+    Reported autonomous success differed by task: 79% for monitoring training
+    runs, 35% for launching them, and 25% for writing inference and serving code.
+
+scale:
+  label: "Scale signal"
+  summary: >
+    First-party measurements of actual use in one research organization.
+    Concurrency includes overlapping agent activity; it does not measure
+    productive collaboration or useful output per agent.
+
+mapping:
+  stages: [Apparition, Selection]
+  conditions: [Execution, Verification, Coordination, Observability, Economics]
+
+claims:
+  - id: C01
+    relationship: SUPPORTS
+  - id: C02
+    relationship: REFINES
+
+interpretation: >
+  This follow-up to OpenAI's September research-acceleration report separates
+  adoption intensity from autonomous task success. Frequent concurrent use
+  shows that coding agents are embedded in research workflows, while the
+  task-level results suggest that delegation decisions should depend on the
+  kind of work, not on aggregate usage or estimated duration alone.
+
+model_implication:
+  verdict: "REFINES"
+  explanation: >
+    Supports C01 through observed adoption and refines C02 through uneven
+    autonomy across task types. More simultaneous agents is not itself
+    evidence for C03: the report does not compare cooperation against
+    useful isolated operation.
+
+what_this_does_not_establish:
+  - "Agent runtime does not measure verified output or human-equivalent productivity."
+  - "API list-price equivalents do not establish actual marginal expense or return on investment."
+  - "The March-to-October comparison does not isolate model improvements from changes in delegated work or harnesses."
+  - "The measurements do not establish that increasing concurrency causes proportional gains or that the results generalize outside OpenAI."
+
+open_question: >
+  At what concurrency level does verified output stop scaling with agent runtime,
+  and does the limiting constraint differ by category of work?
+
+practice_assessment:
+  status: assessed
+practice_observations:
+  - id: separate-agent-usage-from-task-success
+    use_case: "Understand how coding agents are used across a research organization."
+    problem: "Runtime and spending alone do not reveal where agents can complete work autonomously."
+    reported_practice: "Report runtime, peak concurrency, list-price-equivalent usage, and estimated autonomous success separately, breaking success down by task category and duration."
+    selection_conditions: [execution, observability, economics]
+
+assessment:
+  assisted_by_ai: true
