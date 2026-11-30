@@ -1,0 +1,85 @@
+source:
+  title: "SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations"
+  producer: "Lei et al."
+  producer_type: authors
+  date: "2026-11-15"
+  url: "https://arxiv.org/abs/2611.20218"
+  type: paper
+  provenance: primary
+
+presentation:
+  headline: "Getting the requirements is not enough to deliver the assignment"
+  summary: >
+    In SWE-CoWork, the two leading models pass about 63% of tests designed
+    to fail before the fix and pass afterward, but finish fewer than 8% of
+    assignments. Giving two models complete requirements up front raises
+    partial test success without improving full assignment completion.
+
+observed:
+  - >
+    The benchmark evaluates eleven models on 101 assignments across 101 real
+    repositories, 11 languages, and 12 domains. Each assignment places the
+    evaluated agent among 26 simulated colleagues with distinct responsibilities
+    and limited knowledge.
+  - >
+    The agent starts from a brief handoff and gathers requirements from
+    colleagues and workplace records. Private executable tests assess delivery.
+  - >
+    Providing complete requirements up front improves the share of fail-to-pass
+    tests satisfied by about 16 percentage points for Seed Evolving and GPT-6
+    Astra, without improving full assignment success.
+  - >
+    In Claude Opus 5.5 trajectories, 31% of requirements reported as complete
+    failed their corresponding tests. The authors also report missed follow-ups
+    and requirements that were acquired but not fully implemented.
+
+scale:
+  label: "Evidence boundary"
+  summary: >
+    The repositories are real, but the organizational setting and colleague
+    behavior are simulated. The results measure benchmark delivery, not
+    production performance or team productivity.
+
+mapping:
+  stages: [Selection]
+  conditions: [Context, Coordination, Execution, Verification, Observability]
+
+claims:
+  - id: C02
+    relationship: REFINES
+
+interpretation: >
+  Finding the right information, implementing it, and verifying the resulting
+  behavior are separate failure points. Supplying requirements removes one
+  obstacle but does not by itself close the delivery loop. Requirement-level
+  tracking offers a way to distinguish what the agent learned, what it changed,
+  and what independent checks confirm.
+
+model_implication:
+  verdict: "REFINES"
+  explanation: >
+    Refines Selection by distinguishing partial test progress from verified
+    delivery of the complete assignment. The simulated coordination setting
+    does not establish C03: the study does not show that persistent cooperating
+    agents outperform useful isolated operation in a real organization.
+
+what_this_does_not_establish:
+  - "The preprint does not establish independent replication or production generalizability."
+  - "The complete-requirements comparison does not establish that better context is ineffective outside the evaluated settings."
+  - "The study identifies tracking failures but does not demonstrate that a particular tracking mechanism fixes them."
+
+open_question: >
+  Does carrying each requirement and its verification status from discovery
+  through handoff improve full assignment completion under the same budget?
+
+practice_assessment:
+  status: assessed
+practice_observations:
+  - id: compare-requirement-completion-claims-with-tests
+    use_case: "Evaluate whether an agent delivered a multi-requirement assignment."
+    problem: "Aggregate test progress and the agent's completion report can hide unmet requirements."
+    reported_practice: "Trace individual requirements through agent trajectories and compare reported completion with private executable tests."
+    selection_conditions: [verification, observability]
+
+assessment:
+  assisted_by_ai: true
