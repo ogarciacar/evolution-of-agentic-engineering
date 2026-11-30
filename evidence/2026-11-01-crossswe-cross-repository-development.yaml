@@ -1,0 +1,69 @@
+source:
+  title: "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents"
+  producer: "Chen et al."
+  producer_type: authors
+  date: "2026-11-01"
+  url: "https://arxiv.org/abs/2611.01484"
+  type: paper
+  provenance: primary
+
+presentation:
+  headline: "Cross-repository changes need verification across the affected repositories"
+  summary: >
+    CrossSWE tests whether coding agents can deliver changes across interdependent
+    repositories. The best of five evaluated models reached 58.48% pass@1,
+    and inconsistencies between repositories were the most common failure category.
+
+observed:
+  - "The benchmark contains 171 real-world tasks spanning 165 repositories, 13 programming languages, and 20 technical domains."
+  - "The authors check that partial repository modifications are insufficient to produce the intended behavior."
+  - "GPT-6.1 Sol obtained the highest pass@1 among five evaluated models, at 58.48%."
+  - "The authors classified 44.2% of analyzed failures as cross-repository inconsistencies."
+
+scale:
+  label: "Evidence boundary"
+  summary: >
+    This is a preprint about benchmark tasks drawn from real repositories, not
+    a measurement of production delivery or integration failure rates.
+
+mapping:
+  stages: [Selection]
+  conditions: [Context, Coordination, Execution, Verification]
+
+claims:
+  - id: C02
+    relationship: REFINES
+
+interpretation: >
+  If a change depends on compatible behavior across repositories, local checks
+  alone cannot establish that the integrated change works. The verification
+  boundary should follow the affected dependency and interface contracts,
+  rather than stopping at the repository boundary.
+
+model_implication:
+  verdict: "REFINES"
+  explanation: >
+    Refines C02 by identifying cross-repository consistency as a measurable
+    constraint on agent changes. Coordination among code changes is not a
+    comparison of cooperating agents with isolated agents under C03.
+
+what_this_does_not_establish:
+  - "Benchmark pass@1 does not establish reliability on repeated runs or in production."
+  - "The study does not isolate which additional context or verification methods would improve success."
+  - "Cross-repository work does not by itself establish a multi-agent cooperation advantage."
+
+open_question: >
+  Which dependency context and integration checks most improve first-attempt
+  success without requiring agents to inspect unrelated repositories?
+
+practice_assessment:
+  status: assessed
+practice_observations:
+  - id: verify-that-partial-cross-repository-changes-fail
+    use_case: "Evaluate changes that must work across interdependent repositories."
+    problem: "A benchmark could reward a change in one repository without checking whether dependent changes are necessary."
+    reported_practice: "Test partial repository modifications to confirm that they do not satisfy the intended behavior."
+    selection_conditions: [execution, verification]
+
+assessment:
+  assisted_by_ai: true
