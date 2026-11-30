@@ -1,0 +1,82 @@
+source:
+  title: "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches"
+  producer: "Goel, Steenhoek, and Hu"
+  producer_type: authors
+  date: "2026-11-25"
+  url: "https://arxiv.org/abs/2611.34875"
+  type: paper
+  provenance: primary
+
+presentation:
+  headline: "Larger agent patches do not necessarily contain more unnecessary code proportionally"
+  summary: >
+    Agent patches changed more lines, but their code units were at least as
+    often required by task tests on average as those in developer patches on
+    two benchmarks. Size and test-measured necessity capture different things.
+
+observed:
+  - >
+    The study analyzes 7,660 resolved Copilot CLI trajectories from 18 models:
+    6,728 on SWE-bench Verified and 932 on DeepSWE.
+  - >
+    Delta Residue Attribution links final patch units to the steps that wrote
+    them, then reverts each unit individually and reruns task tests. The study
+    applies the same necessity test to developer patches.
+  - >
+    Mean code-unit necessity was 88.7% for agent patches versus 86.4% for
+    developer patches on SWE-bench Verified, and 79.7% versus 78.5% on DeepSWE.
+  - >
+    On SWE-bench Verified, 61% of extra edits were tests and 13% were
+    documentation; on DeepSWE, 58% were code.
+  - >
+    On SWE-bench Verified, 89% of agent code units classified as unnecessary
+    changed behavior. Pruning with only agent-visible tests removed some
+    necessary code, and 89% of the pruned patches still resolved the task.
+
+scale:
+  label: "Evidence boundary"
+  summary: >
+    Two benchmarks and 18 models in one agent harness; the analyzed
+    trajectories had already resolved their tasks.
+
+mapping:
+  stages: [Selection]
+  conditions: [Verification, Observability]
+
+claims:
+  - id: C02
+    relationship: REFINES
+
+interpretation: >
+  Patch size does not distinguish test and documentation additions from
+  behavioral changes. Removing a patch unit and rerunning tests gives a more
+  direct measure of what those tests depend on, but passing tests after removal
+  does not establish that the removed behavior was irrelevant or undesirable.
+
+model_implication:
+  verdict: "REFINES"
+  explanation: >
+    Refines Selection by separating task resolution, patch size, and
+    test-measured code necessity. The pruning result shows why this last
+    measure is a diagnostic rather than a safe deletion rule.
+
+what_this_does_not_establish:
+  - "A higher necessary fraction does not imply fewer unnecessary units in absolute terms."
+  - "Necessity under benchmark tests does not establish semantic necessity, maintainability, or review cost."
+  - "Results from successful benchmark runs do not establish how failed runs or production changes behave."
+
+open_question: >
+  Does reporting test-measured necessity alongside patch size improve reviewer
+  decisions without discarding valuable behavior that tests do not cover?
+
+practice_assessment:
+  status: assessed
+practice_observations:
+  - id: measure-patch-necessity-by-counterfactual-removal
+    use_case: "Assess whether edits in a resolved coding-agent patch contribute to passing task tests."
+    problem: "Changed-line counts do not show which edits are needed for task resolution."
+    reported_practice: "Revert one patch unit at a time and rerun task tests, using the same measure for agent and developer patches."
+    selection_conditions: [verification, observability]
+
+assessment:
+  assisted_by_ai: true
