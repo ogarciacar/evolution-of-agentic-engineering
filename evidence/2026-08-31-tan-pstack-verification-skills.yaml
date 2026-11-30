@@ -1,0 +1,91 @@
+source:
+  title: "The Complete Guide to pstack Pt. 1"
+  producer: "Lauren Tan"
+  producer_type: individual
+  date: "2026-08-31"
+  url: "https://x.com/poteto/article/2094457600259842065"
+  type: engineering-blog
+  provenance: primary
+
+presentation:
+  headline: "Project-specific verification skills let agents check their work in the running product"
+  summary: >
+    Lauren Tan describes pairing a reusable verification skill with a way to
+    drive the running application and a feature map that explains how users
+    reach its behaviors. This gives an agent a feedback loop during implementation,
+    before a person inspects the result or multiple agents run in parallel.
+
+observed:
+  - >
+    Tan describes creating a project-specific verification skill that lets a
+    coding agent launch and interact with the application, inspect what happened,
+    and use that feedback to continue working.
+  - >
+    The guide illustrates a feature map with a fictional application. The map
+    indexes user-facing features, navigation steps, controls, and known caveats
+    and is referenced from the verification skill.
+  - >
+    The guide describes using application controls and observations such as
+    accessibility snapshots, screenshots, or recordings to inspect behavior
+    rather than relying on the agent's completion message.
+  - >
+    The companion guide (https://x.com/poteto/article/2097732320606507506)
+    treats verification as a foundation and separately describes how Tan uses
+    research, planning, prototyping, and architecture to decide what to build.
+
+scale:
+  label: "Evidence boundary"
+  summary: >
+    A first-party practitioner account and illustrative skill design, not a
+    controlled comparison. Both guides describe the same practitioner's workflow.
+
+mapping:
+  stages: [Selection]
+  conditions: [Context, Execution, Verification, Learning]
+
+claims:
+  - id: C02
+    relationship: REFINES
+
+interpretation: >
+  Running a check and knowing what to check are separate capabilities. The
+  feature map supplies product context; the execution environment and controls
+  let the agent observe the changed behavior and use that feedback to iterate.
+  This complements the existing Cursor pstack record about when parallel
+  coordination pays off by describing what can make one agent's work verifiable
+  before it is scaled out.
+
+model_implication:
+  verdict: "REFINES"
+  explanation: >
+    Refines Selection by identifying a concrete verification mechanism: give
+    the agent reusable access to application behavior and the context needed
+    to exercise it. The mechanism is documented; its comparative effectiveness
+    remains unmeasured in these guides.
+
+what_this_does_not_establish:
+  - "The guides do not isolate the skill's effect on throughput, defect rates, or reviewer effort."
+  - "Agent-led checks do not establish complete coverage or justify removing human review."
+  - "The guides are not independent evidence that cooperating agents outperform an isolated agent."
+
+open_question: >
+  For which changes does a project-specific verification skill improve verified
+  task completion or reduce reviewer effort versus the same agent with standard
+  tests and equivalent execution access?
+
+practice_assessment:
+  status: assessed
+practice_observations:
+  - id: give-agents-a-running-product-verification-skill
+    use_case: "Check a coding agent's changes against the running application."
+    problem: "An agent otherwise depends on a person to inspect product behavior and relay failures."
+    reported_practice: "Package application startup, interaction, and behavior inspection in a reusable project-specific skill."
+    selection_conditions: [execution, verification]
+  - id: map-product-navigation-for-agent-verification
+    use_case: "Help an agent find and exercise relevant user-facing behavior."
+    problem: "Application controls alone do not tell the agent how to reach a feature or which state it needs."
+    reported_practice: "Reference a searchable feature map that records how users reach behaviors and how the agent can exercise them."
+    selection_conditions: [context, verification]
+
+assessment:
+  assisted_by_ai: true
