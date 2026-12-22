@@ -1,0 +1,78 @@
+source:
+  title: 'Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests'
+  producer: Uber
+  producer_type: organization
+  date: '2026-12-16'
+  url: https://www.uber.com/us/en/blog/uber-swe-benchmark/
+  type: engineering-blog
+  provenance: primary
+presentation:
+  headline: Private engineering tasks expose task-specific differences in agent economics
+  summary: Uber evaluated 19 models on 1,075 tasks derived from merged changes. On its Go monorepo, 11
+    models shared the top statistical rank while task costs differed by more than fivefold.
+observed:
+- Uber reports that over 70% of PRs are attributed to local or cloud coding agents and that weekly agentic
+  requests increased fifteenfold between February and October 2026.
+- The benchmark contains 1,075 tasks from merged PRs in Go, Java and Python monorepos, with 19 models
+  from five vendors assessed in pinned sandbox environments.
+- Scoring includes builds, hidden regression and acceptance tests, scope checks, and quality evaluation.
+  An oracle is admitted only after the authors verify that it fails without the fix and passes with the
+  reference change.
+- On the Go workload, 11 models were statistically tied at the top while internal per-task cost differed
+  by more than a factor of five. Uber reports reducing a model benchmark from about three days to less
+  than two hours.
+scale:
+  label: Scale signal
+  summary: 1,075 benchmark tasks, 19 models and three monorepos; 15× growth in weekly agentic requests.
+    These are workload and evaluation volumes, not concurrent agent counts.
+mapping:
+  stages:
+  - Selection
+  conditions:
+  - Context
+  - Execution
+  - Verification
+  - Economics
+claims:
+- id: C02
+  relationship: REFINES
+interpretation: Selection pressure applies to combinations of model, repository, runtime and evaluation
+  criteria. Measured economics may differ considerably among configurations with statistically indistinguishable
+  task scores. Lower evaluation latency makes recurring model selection more feasible.
+model_implication:
+  verdict: REFINES
+  explanation: This supplies concrete comparative outcomes and economic variation on organization-specific
+    work, extending the earlier Uber account of managed-agent economics with a defined benchmark and measured
+    results.
+what_this_does_not_establish:
+- Attribution of PRs does not imply autonomous delivery, and request growth does not imply simultaneous
+  execution.
+- Benchmark scoring and model costs are not comprehensive measures of production reliability, total engineering
+  cost, or long-term persistence.
+- Private tasks and hidden tests reduce some leakage routes; the authors cannot establish models have
+  never seen the source data.
+open_question: Do task-specific model selections on private benchmarks continue to predict verified production
+  outcomes and cost as workload mix and agent concurrency change?
+practice_assessment:
+  status: assessed
+practice_observations:
+- id: organization-specific-hidden-test-benchmark
+  use_case: Choose coding-agent models for existing monorepos.
+  problem: Public benchmark tasks may not represent the private repositories, build tools or work the
+    agents encounter.
+  reported_practice: Derive tasks from merged PRs, pin the execution snapshot, hold back the reference
+    fix and tests, and validate the oracle before scoring.
+  selection_conditions:
+  - context
+  - execution
+  - verification
+- id: select-models-by-task-score-and-cost
+  use_case: Choose cost-effective configurations for a managed workload.
+  problem: Similar capability scores can mask major differences in the actual per-task expense.
+  reported_practice: Measure model cost per benchmark task alongside task score and choose configurations
+    on the cost-quality frontier.
+  selection_conditions:
+  - economics
+  - verification
+assessment:
+  assisted_by_ai: true
