@@ -1,0 +1,71 @@
+source:
+  title: 'Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding'
+  producer: Google
+  producer_type: organization
+  date: '2026-12-12'
+  url: https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding
+  type: engineering-blog
+  provenance: primary
+presentation:
+  headline: Passing agent-written tests is insufficient without independent verification
+  summary: Google reports that 27 of 37 builds passing agent-written tests failed hidden checks; mutation-based
+    feedback reduced held-out test weaknesses by 14%.
+observed:
+- 'Google reports a first coding trial of 48 runs: 37 passed their own test suites, but 27 of those 37
+  failed independent hidden checks.'
+- In a 72-run prompt-control trial, agents reported checking 304 edge cases while executable evidence
+  showed 37. A separate three-agent test judge found about 5% of bugs; half its findings were incorrect.
+- Across a 720-run coding experiment, feeding surviving code mutations back into a bounded repair loop
+  reduced weaknesses on held-out mutations by 14%, with no reported loss of code quality.
+- An enforced AI design-review step repaired 149 flagged requirements, but unflagged requirements failed
+  more often than in the no-design-review condition (6.8% versus 5.1%).
+scale:
+  label: Evidence boundary
+  summary: Controlled coding experiments within a wider program of more than 1,300 graded runs; neither
+    this count nor the 720-run trial measures concurrent production agents.
+mapping:
+  stages:
+  - Selection
+  - Cooperation
+  conditions:
+  - Verification
+  - Execution
+  - Observability
+  - Coordination
+claims:
+- id: C02
+  relationship: REFINES
+- id: C03
+  relationship: REFINES
+interpretation: Agent assertions and agent-authored tests can share blind spots with the implementation.
+  Independent behavioral checks and bounded, mechanically enforced feedback alter the environment in which
+  variants are selected. Reviewer cooperation can introduce new errors rather than remove them.
+model_implication:
+  verdict: REFINES
+  explanation: The measured differences identify verification independence and enforcement as Selection
+    conditions. The comparison with no design review narrows the circumstances in which adding review
+    agents improves Cooperation; it does not refute the claim that cooperation can improve fitness.
+what_this_does_not_establish:
+- The trials do not establish production reliability or economics at fleet scale.
+- The reported mutation-score gain is not proof of full functional correctness.
+- The study does not show that all reviewer arrangements fail or establish durable cooperation advantage.
+open_question: Which independent gates and reviewer configurations improve verified success per unit cost
+  across repeated production tasks?
+practice_assessment:
+  status: assessed
+practice_observations:
+- id: hidden-acceptance-checks
+  use_case: Evaluate agent-produced changes.
+  problem: Agent-authored tests may omit the same requirements the implementation omits.
+  reported_practice: Score builds using an independent answer key not written by the coding agent.
+  selection_conditions:
+  - verification
+- id: bounded-mutation-feedback-loop
+  use_case: Improve the strength of generated tests.
+  problem: Prompted self-checking can overstate coverage.
+  reported_practice: Execute mutation tests and return surviving mutations for at most two repair rounds.
+  selection_conditions:
+  - verification
+  - execution
+assessment:
+  assisted_by_ai: true
