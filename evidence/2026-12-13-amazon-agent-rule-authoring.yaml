@@ -1,0 +1,90 @@
+source:
+  title: Scaling Fleet-Wide Network Configuration Review with a Deployed Multi-Agent LLM Rule-Authoring
+    System
+  producer: Amazon
+  producer_type: organization
+  date: '2026-12-13'
+  url: https://arxiv.org/abs/2612.20439
+  type: paper
+  provenance: primary
+presentation:
+  headline: Agents can expand reusable verification coverage, but rule approval remains human-gated
+  summary: Amazon reports a deployed five-subagent rule-authoring workflow and more than triple weekly
+    rule reviews over 22 weeks. A separate experiment failed to justify replacing human review of verification
+    rules.
+observed:
+- Amazon's CRAFT engine automatically evaluates later configuration diffs against previously approved
+  reusable rules. Experts previously needed at least 30–60 minutes to author a rule; the deployed authoring
+  workflow generates a validated draft in about ten minutes.
+- 'A coordinator sequences five agents across distinct phases with file-based handoffs and deterministic
+  stopping checks. The workflow never merges its rule: two independent human approvers retain that authority.'
+- During 22 weeks following deployment, weekly rule code reviews more than tripled and automated coverage
+  nearly doubled. The authors identify the system's signatures in at least 74% of the increase; at least
+  71% of rule authors used the system.
+- A retrospective test of a proposed agent review gate required clearing at least 17 of 81 reviews without
+  clearing any of nine requiring human changes. Neither tested configuration cleared more than 10 under
+  that constraint; the proposed gate was not deployed.
+scale:
+  label: Scale signal
+  summary: 22 weeks of reported deployment; 5 phase-specific subagents, over 3× weekly rule reviews, and
+    almost 2× auto-review coverage. No agent concurrency count or absolute network fleet volume is disclosed.
+mapping:
+  stages:
+  - Selection
+  - Cooperation
+  - Specialization
+  conditions:
+  - Verification
+  - Coordination
+  - Execution
+  - Economics
+  - Learning
+claims:
+- id: C02
+  relationship: REFINES
+- id: C03
+  relationship: INCONCLUSIVE
+- id: C04
+  relationship: SUPPORTS
+interpretation: Agent output can be a persistent, executable verification mechanism rather than a single
+  change. Repeated approval and application of authored rules can increase future verification capacity.
+  The unsuccessful review-gating experiment reveals a distinct, upstream verification boundary for the
+  rules themselves.
+model_implication:
+  verdict: REFINES
+  explanation: The deployed system is evidence of integrated, differentiated agent capabilities creating
+    reusable verification assets. It narrows Selection by distinguishing verified artifacts from verification
+    policy and by showing that an agent risk threshold could not safely eliminate enough human approvals.
+    The contribution of multi-agent cooperation relative to isolated agents remains unmeasured.
+what_this_does_not_establish:
+- The deployment accounting is observational; it does not isolate causal impact or compare a cooperating
+  authoring pipeline with an isolated agent.
+- Draft authoring elapsed time is not total time to rule approval.
+- The historical review gate test is limited by the nine required-change cases; its result is not a universal
+  bound on autonomous approval.
+- The network fleet is not a fleet of simultaneously executing agents.
+open_question: Can verified rule authoring continue growing coverage while independent validation of rule
+  policies increases approval capacity without weakening safety?
+practice_assessment:
+  status: assessed
+practice_observations:
+- id: agent-author-reusable-review-rules
+  use_case: Expand automated network configuration review.
+  problem: Manual creation of review rules limits coverage.
+  reported_practice: Use a staged agent workflow to draft and test reusable rules, then require two independent
+    humans to approve them.
+  selection_conditions:
+  - verification
+  - execution
+  - coordination
+  - learning
+- id: predefined-review-clearance-backtest
+  use_case: Evaluate whether agent review can safely remove human approval work.
+  problem: Reviewing agents may clear problematic rules or escalate too many safe ones.
+  reported_practice: Set a minimum clearance target and zero required-change misses before backtesting
+    against historical review outcomes; reject the proposed gate when it falls short.
+  selection_conditions:
+  - verification
+  - economics
+assessment:
+  assisted_by_ai: true
