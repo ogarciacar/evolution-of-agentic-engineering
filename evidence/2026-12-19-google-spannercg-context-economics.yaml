@@ -1,0 +1,62 @@
+source:
+  title: Reduce your AI spend and accelerate coding agent development with Spanner Graph
+  producer: Google
+  producer_type: organization
+  date: '2026-12-19'
+  url: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  type: engineering-blog
+  provenance: primary
+presentation:
+  headline: Shared structural code queries can reduce the cost of context acquisition
+  summary: Google reports internal A/B tests in open-source repositories showing up to 50% fewer tokens
+    and 65% fewer tool calls with SpannerCG rather than ordinary file search.
+observed:
+- SpannerCG indexes program structure, definitions, call relationships and dependencies across repositories
+  and exposes a query interface to coding agents.
+- Google reports that internal A/B tests on open-source repositories compared standard file search with
+  graph-based retrieval. The largest observed reductions were 50% in token use and 65% in tool calls;
+  outcomes varied with language, repository layout, model settings and harness output limits.
+- The published setup uses shared indexing and incremental CI/CD synchronization, with coding-agent integrations
+  querying the stored structural metadata.
+scale:
+  label: Evidence boundary
+  summary: Reported maxima from internal A/B tests on open-source repositories. Sample sizes, aggregate
+    gains and measured concurrent agent populations are not disclosed in the report.
+mapping:
+  stages:
+  - Selection
+  conditions:
+  - Context
+  - Execution
+  - Economics
+claims:
+- id: C02
+  relationship: REFINES
+interpretation: Externalizing reusable structural context can reduce repeated exploration by agents. The
+  appropriate comparison is total verified task cost, including the graph's indexing and hosting expense
+  and any effect on correctness.
+model_implication:
+  verdict: REFINES
+  explanation: Comparative token and tool-call measurements link structured context retrieval to execution
+    economics, subject to the reported configuration dependence.
+what_this_does_not_establish:
+- The maxima are not averages or guaranteed savings.
+- The article does not provide equivalent task correctness rates, total deployment cost or a controlled
+  test of fleet concurrency.
+- Shared index reuse is architectural; a compounding organization-wide return is not quantified.
+open_question: At matched task correctness, which repository sizes and workloads justify the indexing
+  cost, and how do savings persist across repeated concurrent sessions?
+practice_assessment:
+  status: assessed
+practice_observations:
+- id: shared-code-graph-retrieval
+  use_case: Help agents investigate interdependent code.
+  problem: Repeated local file scans can consume tokens and tool calls.
+  reported_practice: Index symbol and dependency relationships into a shared graph, incrementally synchronize
+    it in CI/CD, and let agents query targeted code relationships.
+  selection_conditions:
+  - context
+  - execution
+  - economics
+assessment:
+  assisted_by_ai: true
