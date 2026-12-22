@@ -1,0 +1,85 @@
+source:
+  title: 'Agentic SDLC at Careem: Running the Software Life Cycle with AI Agents'
+  producer: Careem
+  producer_type: organization
+  date: '2026-12-08'
+  url: https://engineering.careem.com/tech/posts/agentic-sdlc-at-careem-running-the-software-life-cycle-with-ai-agents
+  type: engineering-blog
+  provenance: primary
+presentation:
+  headline: Specialized lifecycle agents exchange engineering artifacts under governed handoffs
+  summary: Careem describes an agent-led delivery lifecycle on a shared platform, with more than 90% of
+    PRs involving AI-written code and deployments per engineer up more than 80% year over year.
+observed:
+- Careem reports that since Q3 2026 more than 90% of PRs contain AI-written code and deployments per engineer
+  have increased by more than 80% compared with the prior year.
+- Specialized agents cover product research, design, specification, implementation, review and operations.
+  They exchange artifacts through existing tools including Jira and pull requests, with shared agent runtimes,
+  tool access and governance on SuperAgent.
+- 'In event-triggered mode, an agent can complete a stage before human sign-off. Routine changes on low-tier
+  services are an exception: AI Falcon can merge following AI review.'
+- Careem describes agent-generated RFCs and test plans followed by failing tests before implementation,
+  independent code and security reviews, and CI quality and security checks.
+scale:
+  label: Scale signal
+  summary: More than 90% of PRs contain AI-written code; over 80% year-over-year increase in deployments
+    per engineer. No simultaneous agent count or isolated specialization effect is reported.
+mapping:
+  stages:
+  - Apparition
+  - Selection
+  - Cooperation
+  - Specialization
+  conditions:
+  - Context
+  - Execution
+  - Verification
+  - Coordination
+claims:
+- id: C01
+  relationship: SUPPORTS
+- id: C02
+  relationship: REFINES
+- id: C03
+  relationship: INCONCLUSIVE
+- id: C04
+  relationship: SUPPORTS
+interpretation: Careem describes persistent specialization around responsibilities and artifact handoffs,
+  rather than a temporary set of role prompts. Governed interfaces allow parts of the lifecycle to operate
+  as a composed system while preserving different approval policies for different risks.
+model_implication:
+  verdict: REFINES
+  explanation: Event-triggered bounded autonomy and differentiated lifecycle capabilities support Apparition
+    and Specialization. The handoff and review controls refine Selection, while observational delivery
+    metrics do not isolate the fitness advantage of cooperation.
+what_this_does_not_establish:
+- Reported PR adoption includes assisted human work; it is not an autonomous PR rate.
+- Deployment growth is observational and is not attributable exclusively to the agent lifecycle or multi-agent
+  cooperation.
+- The source describes a feedback architecture but does not measure learning effects or cooperation cost
+  relative to isolated operation.
+- It does not establish an evolutionary order of specialization or concurrent scale.
+open_question: How does full lifecycle agent integration affect verified delivery throughput, incident
+  outcomes and handoff costs relative to teams using isolated agents?
+practice_assessment:
+  status: assessed
+practice_observations:
+- id: governed-lifecycle-agent-handoffs
+  use_case: Compose software delivery across functions.
+  problem: Individual assistants do not remove cross-functional handoff delays.
+  reported_practice: Assign persistent responsibility to specialized lifecycle agents, transmit artifacts
+    through existing work systems, and retain human approvals at consequential handoffs.
+  selection_conditions:
+  - coordination
+  - execution
+  - verification
+- id: separate-change-author-and-approver
+  use_case: Verify agent-produced code.
+  problem: A single implementation agent should not approve its own change.
+  reported_practice: Require separate code and security review and CI checks, retaining risk-based merge
+    approval.
+  selection_conditions:
+  - verification
+  - coordination
+assessment:
+  assisted_by_ai: true
