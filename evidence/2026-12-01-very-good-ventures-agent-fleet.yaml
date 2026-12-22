@@ -1,0 +1,89 @@
+source:
+  title: 'How to run a fleet of AI coding agents unattended: roles, protocol, gates, and the exit rule'
+  producer: Very Good Ventures
+  producer_type: organization
+  date: '2026-12-01'
+  url: https://verygood.ventures/blog/building-with-an-agent-fleet/
+  type: engineering-blog
+  provenance: primary
+presentation:
+  headline: Conflict-free agent integration can coexist with a non-converging review loop
+  summary: An overnight Flutter build used 161 agents in total, at most six concurrently. Fifteen workstreams
+    integrated without conflicts, but the review loop consumed roughly 10 million tokens without meeting
+    its exit condition.
+observed:
+- The author reports that after an approved plan and two early steering prompts, a Flutter project went
+  from an empty repository to a tagged release in 8 hours 10 minutes, passing all 20 pipeline gates.
+- 161 agents were involved across nine roles, with at most six running simultaneously. An eight-core machine
+  and CPU-intensive build checks constrained concurrency below the planned 16.
+- Fifteen workstreams across two waves integrated without merge conflicts. Builders owned disjoint paths
+  and used separate worktrees; a designated integrator handled shared files and merges.
+- The full-review loop ran six rounds without reaching its two-clean-round termination condition, consuming
+  about 10 million of 17.2 million subagent tokens. At its deadline a targeted polish pass replaced the
+  loop.
+- Four follow-up rounds used separate builder and reviewer agents; reviewers blocked three changes despite
+  green tests, identifying performance or UI problems.
+scale:
+  label: Scale signal
+  summary: 161 agents involved in total; no more than 6 simultaneous agents; 15 workstreams in two waves;
+    one 8h10m greenfield build followed by four smaller rounds.
+mapping:
+  stages:
+  - Apparition
+  - Selection
+  - Cooperation
+  - Specialization
+  conditions:
+  - Execution
+  - Verification
+  - Coordination
+  - Observability
+  - Economics
+claims:
+- id: C01
+  relationship: SUPPORTS
+- id: C02
+  relationship: REFINES
+- id: C03
+  relationship: REFINES
+- id: C04
+  relationship: INCONCLUSIVE
+interpretation: Concurrency is limited by verification capacity as well as generation capacity. Explicit
+  ownership contracts can reduce merge conflicts, but unlimited repeated review can expend resources without
+  satisfying the exit criterion. Selection must account for both independent checks and bounded convergence.
+model_implication:
+  verdict: REFINES
+  explanation: 'This case demonstrates autonomous bounded engineering action and exposes two measurable
+    constraints: CPU-bound verification capacity and a costly review loop. Coordinated integration succeeds
+    in the observed setting, but the run does not demonstrate a durable advantage over isolated operation
+    or establish persistent higher-order differentiation.'
+what_this_does_not_establish:
+- A single greenfield experiment and smaller follow-up rounds are not a controlled comparison with isolated
+  agents or proof of general production quality.
+- Total agent involvement is not peak concurrency; the planned 16 was not achieved.
+- The proposed revised termination rule and estimated savings were not tested in this run.
+- No long-term comparative evidence establishes that differentiation resulted from persistent cooperation.
+open_question: How do bounded review policies and available build-gate capacity affect delivered quality,
+  cost and peak concurrency across repeated runs?
+practice_assessment:
+  status: assessed
+practice_observations:
+- id: exclusive-path-ownership-and-integrator
+  use_case: Integrate multiple coding workstreams.
+  problem: Parallel changes can conflict on shared files.
+  reported_practice: Freeze interfaces and path ownership before fan-out, isolate builders in worktrees,
+    and route shared-file changes through one integrator.
+  selection_conditions:
+  - coordination
+  - execution
+- id: deadline-bounded-review-fallback
+  use_case: Stop an agent review process that continues to discover findings.
+  problem: The original exit criterion did not converge after repeated full reviews.
+  reported_practice: Terminate on a deadline, apply a targeted repair pass using the existing findings,
+    and verify the resulting visual output before tagging.
+  selection_conditions:
+  - verification
+  - economics
+  - observability
+assessment:
+  assisted_by_ai: true
